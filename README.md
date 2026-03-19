@@ -83,6 +83,64 @@ The project is configured in `playwright.config.js` with:
 - **03-debug-spec.js** - Shows debugging techniques in Playwright
 - **04-ai-chat-spec.js** - Tests AI chat functionality
 
+## AI Chat Application
+
+This project includes a built-in Express.js chat application for testing AI interactions.
+
+### Starting the Chat App
+
+```bash
+npm start
+```
+
+The app will start on `http://localhost:3000`
+
+### Chat App Features
+
+- **Backend:** Express.js server with `/api/chat` endpoint
+- **Frontend:** Beautiful, responsive chat UI
+- **Mock AI Responses:** Provides intelligent responses about Playwright and web testing
+- **Playwright Integration:** Fully tested with Playwright automation
+
+### App File Structure
+
+```
+├── app.js                 # Express server
+└── public/
+    └── index.html        # Chat interface
+```
+
+### Testing the Chat App
+
+**Option 1: Manual Testing**
+1. Start the app: `npm start`
+2. Open http://localhost:3000 in your browser
+3. Type a message and click Send
+4. Test responses (mentions of "Playwright" trigger special responses)
+
+**Option 2: Automated Testing**
+1. In one terminal, start the app: `npm start`
+2. In another terminal, run the test:
+   ```bash
+   npx playwright test tests/04-ai-chat-spec.js
+   ```
+
+**Option 3: Run All Tests Together**
+```bash
+npm start &                              # Start app in background
+sleep 2                                  # Wait for server to start
+npx playwright test                      # Run all tests
+```
+
+### Useful npm Scripts
+
+```bash
+npm start              # Start the chat app on localhost:3000
+npm test               # Run all Playwright tests
+npm run test:ui        # Run tests with interactive UI
+npm run test:headed    # Run tests with visible browser
+```
+
 ## Useful Commands
 
 | Command | Description |
